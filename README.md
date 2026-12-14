@@ -1,5 +1,5 @@
 # EnergyAudit-System
-What we created : an electric company has thousands of household records and wants to know who uses the most electricity, whose usage suddenly went up, and which homes might need an energy audit. My program does that from the console.
+What we created : an electric company has thousands of household records and wants to know who uses the most electricity, whose usage suddenly went up, and which homes might need an energy audit. 
 
 What it can do
 Show the households with the highest consumption over 12 months
