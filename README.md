@@ -9,21 +9,38 @@ Search for a household, add a new one, or record a new monthly reading
 Load and save records as CSV files
 
 
-How it decides who needs an audit
+How it works
 
-A household gets on the list if:
+1. Load the records. The program reads households.csv. If there is no such file, it creates 5,000 sample households.
 
-it used 600 kWh or more in the latest month, or
-its usage jumped by at least 100 kWh and at least 30% in any month of the year.
+2. Analyze each household. It calculates the 12-month total, the largest monthly increase and the number of sudden spikes.
 
-Homes with more problems go first. These limits are ones I set for the project, not official utility rules.
+3. Flag homes for audit. A household is flagged if either of these is true:
 
-The data structures, and why we used them
-HashMap finds a household by its ID without checking every record.
-TreeSet keeps the audit list sorted, even when readings change.
-PriorityQueue (as a min-heap) gets the top results without sorting all the households.
-HashSet remembers which homes were already audited.
-Merge sort arranges all the records for the full report.
-Array holds the 12 monthly readings of each household.
+High usage: 600 kWh or more in the latest month
+Spike: a monthly increase of at least 100 kWh that is also at least 30%
 
-One thing to watch out for with TreeSet: a household has to be removed before its readings change, then added back. Otherwise the tree can't find it properly.
+4. Put them in order. A home gets one point for high usage, one for having a spike and one more for two or more spikes. More points means more urgent. Ties go to the larger increase, then the ID.
+
+
+Data structures used
+Data structure or algorithm	What it does here
+HashMap	Finds a household by its ID
+TreeSet	Keeps the audit list in order of urgency
+PriorityQueue	Picks the top results without sorting everything
+HashSet	Remembers which homes were already audited
+Merge sort	Sorts all records when saving them
+Array	Holds the 12 monthly readings
+Using the program
+Option	What happens
+1	Shows the highest 12-month totals (you choose how many)
+2	Shows the largest monthly increases (you choose how many)
+3	Shows how many homes await audit, and the 20 most urgent
+4	Audits the next home and removes it from the list
+5	Searches for a household by ID
+6	Adds a household or records a new monthly reading
+7	Saves a sorted report as report.csv
+8	Loads another CSV file
+0	Saves to households.csv and exits
+
+An audited home can return to the list after it gets a new reading.
