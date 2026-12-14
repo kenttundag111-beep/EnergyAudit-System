@@ -8,7 +8,6 @@ List the households that need an audit, most urgent first
 Search for a household, add a new one, or record a new monthly reading
 Load and save records as CSV files
 
-No data yet? That's fine. It creates 5,000 sample households when there's no households.csv.
 
 How it decides who needs an audit
 
